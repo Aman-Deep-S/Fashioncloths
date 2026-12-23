@@ -1,0 +1,106 @@
+.button-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px;
+    position: relative;
+}
+
+.button-container h2 {
+    flex: 1;
+    text-align: center;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    font-size: 24px;
+    color: #333;
+}
+
+.home-button {
+    padding: 12px 24px;
+    background-color: #007BFF;
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.home-button:hover {
+    background-color: #0056b3;
+    transform: scale(1.05);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
+}
+
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    color: #333;
+    background-color: #f9f9f9;
+}
+
+
+
+.product-grid {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    /* Reduced gap to fit 5 divs in one row */
+    flex-wrap: wrap;
+}
+
+.product {
+    border: 1px solid #ddd;
+    padding: 20px;
+    text-align: center;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+    width: 200px;
+    /* Adjusted width to fit 5 items per row */
+}
+
+.product img {
+    max-width: 200px;
+    /* Adjusted width for the images */
+    height: 250px;
+    /* Adjusted height for better visual consistency */
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.product h3 {
+    font-size: 1.2em;
+    margin-bottom: 5px;
+}
+
+.product .price {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #007bff;
+}
+
+.product .discription {
+    font-size: 1.1em;
+}
+
+.product:hover {
+    transform: translateY(-10px);
+}
+
+.cart {
+    background-color: lightblue;
+    height: 10%;
+    width: 50%;
+    border-radius: 10%;
+    margin-bottom: 10%;
+}
+
+.cart:hover {
+    background-color: lightskyblue;
+    border-width: 3px;
+}

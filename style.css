@@ -1,0 +1,151 @@
+.container {
+    display: flex;
+    justify-content: space-around;
+}
+
+.navbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #333;
+    color: white;
+    padding: 10px;
+}
+
+.navbar img {
+    width: 50px;
+    height: auto;
+}
+
+.navbar h2 {
+    margin-left: 10px;
+}
+
+.navbar a,
+.navbar h3 {
+    text-decoration: none;
+    color: white;
+    margin: 0 10px;
+}
+
+.navbar button {
+    padding: 5px 10px;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+}
+
+.hamburger {
+    display: none;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+/* Responsive behavior */
+@media screen and (max-width: 768px) {
+    .menu {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        margin-top: 10px;
+        background-color: #444;
+        padding: 10px 0;
+    }
+
+    .menu.active {
+        display: flex;
+    }
+
+    .hamburger {
+        display: block;
+    }
+}
+
+
+
+
+.cards {
+    border: 2px solid black;
+    margin: 2px;
+    padding: 10px;
+}
+
+.cards {
+    text-align: center;
+}
+
+.cards img {
+    margin: auto;
+    display: block;
+
+    border: 2px double rgb(110, 110, 37);
+    width: 273px;
+    height: 185px;
+}
+
+.us {
+    display: flex;
+}
+
+ul li span {
+    font-weight: bold;
+}
+
+.us img {
+    height: 400px;
+    width: 80%;
+    margin-left: 20px;
+}
+
+.footer li {
+    list-style-type: none;
+}
+
+.footer {
+    background-color: black;
+    color: white;
+    display: flex;
+    justify-content: space-around;
+}
+
+.wid {
+    width: 100%;
+    height: 600px;
+}
+
+.mainSection {
+    display: flex;
+    text-align: center;
+    justify-content: space-around;
+}
+
+.internalmain:hover {
+    border: 2px solid black;
+}
+
+.links a {
+    color: rgb(18, 153, 163);
+    text-decoration: none;
+}
+
+.links a :hover {
+    color: blue;
+    text-decoration: underline;
+}
+
+.new {
+    display: none;
+}
+
+.add {
+    display: block;
+}
+
+/* .mainSection div{
+    border: 2px solid black;
+} */

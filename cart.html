@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Cart Page</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f1f3f6;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #333;
+    }
+
+    .cart-container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .cart-item {
+      display: flex;
+      background-color: white;
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      padding: 12px;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .cart-item img {
+      width: 400px;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .item-details {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      margin: auto;
+    }
+
+    .item-details h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: #212121;
+    }
+
+    .price {
+      color: #388e3c;
+      font-weight: bold;
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-controls button {
+      padding: 4px 10px;
+      background-color: #2874f0;
+      color: white;
+      border: none;
+      font-size: 16px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .qty-controls span {
+      font-size: 16px;
+      min-width: 20px;
+      text-align: center;
+    }
+
+
+
+    .button-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 20px;
+      position: relative;
+    }
+
+    .button-container h1 {
+      flex: 1;
+      text-align: center;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      font-size: 24px;
+      color: #333;
+    }
+
+    .home-button {
+      padding: 12px 24px;
+      background-color: #007BFF;
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+      border-radius: 6px;
+      font-family: Arial, sans-serif;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .home-button:hover {
+      background-color: #0056b3;
+      transform: scale(1.05);
+      box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
+    }
+
+
+    .cart-summary {
+      background-color: #fff;
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      padding: 16px;
+      max-width: 900px;
+      margin: 20px auto 0;
+      font-size: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: bold;
+      color: #333;
+    }
+
+    @media (max-width: 600px) {
+      .cart-summary {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+    }
+
+
+    @media (max-width: 600px) {
+      .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .cart-item img {
+        width: 100%;
+        height: auto;
+      }
+
+      .item-details {
+        width: 100%;
+      }
+    }
+
+    .summary-left {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .place-order-btn {
+      padding: 12px 24px;
+      background-color: #ff5722;
+      color: white;
+      border: none;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .place-order-btn:hover {
+      background-color: #e64a19;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="button-container">
+    <h1>Your Cart</h1>
+    <a href="mainpage.html" class="home-button">Back To Home Page</a>
+  </div>
+
+  <div class="cart-container" id="cartContainer"></div>
+
+  <div id="cartSummary" class="cart-summary">
+    <div class="summary-left" id="summaryLeft"></div>
+    <button class="place-order-btn">Place Order</button>
+  </div>
+
+
+
+  <script>
+    let cartItems = []
+    const container = document.getElementById("cartContainer");
+
+    window.onload = () => {
+      const data = JSON.parse(localStorage.getItem("task"))
+      const name = localStorage.getItem("name");
+      let user;
+      data.forEach((ele) => {
+        if (ele.email == name) {
+          user = ele;
+        }
+      })
+      detail = user;
+      cartItems = user.cart;
+      console.log(cartItems);
+
+      renderCart();
+      renderSummary();
+    }
+
+
+    function renderCart() {
+      container.innerHTML = '';
+      cartItems.forEach((item, index) => {
+        const div = document.createElement("div");
+        div.className = "cart-item";
+        div.innerHTML = `
+          <img src="${item.src}" alt="${item.alt}">
+          <div class="item-details">
+            <h3>${item.text}</h3>
+            <div class="price">Price (each): ${item.price}</div>
+            <div class="qty-controls">
+              <button onclick="decreaseQty(${index})">-</button>
+              <span>${item.qty}</span>
+              <button onclick="increaseQty(${index})">+</button>
+            </div>
+            <div class="price">Total: ₹${(parseFloat(item.price.replace(/[&#8377;,]/g, '')) * item.qty).toFixed(2)}</div>
+
+          </div>
+        `;
+        container.appendChild(div);
+      });
+
+      const data = JSON.parse(localStorage.getItem("task"))
+      const name = localStorage.getItem("name");
+      data.forEach((ele) => {
+        if (ele.email == name) {
+          ele.cart = cartItems;
+        }
+      })
+
+      localStorage.setItem("task", JSON.stringify(data));
+    }
+
+    function increaseQty(index) {
+      cartItems[index].qty += 1;
+      renderCart();
+      renderSummary();
+    }
+
+    function decreaseQty(index) {
+      if (cartItems[index].qty > 1) {
+        cartItems[index].qty -= 1;
+      } else {
+        cartItems.splice(index, 1);
+      }
+      renderCart();
+      renderSummary();
+    }
+
+    function renderSummary() {
+      const summaryLeft = document.getElementById("summaryLeft");
+      let totalItems = 0;
+      let totalPrice = 0;
+
+      cartItems.forEach(item => {
+        totalItems += item.qty;
+        const priceNum = parseFloat(item.price.replace(/[[&#8377;,]/g, ''));
+        totalPrice += priceNum * item.qty;
+      });
+
+      summaryLeft.innerHTML = `
+    <div>Total Items: ${totalItems}</div>
+    <div>Total Price: ₹${totalPrice.toFixed(2)}</div>
+  `;
+    }
+
+
+
+  </script>
+
+</body>
+
+</html>

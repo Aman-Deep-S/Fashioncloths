@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FashionCloth</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+    <navbar class="navbar n">
+        <div style="display: flex; align-items: center;">
+            <img src="Frontpage_images/logo.jpg" alt="logo">
+            <h2>FashionCloth</h2>
+        </div>
+
+        <div class="hamburger" onclick="toggleMenu()">&#9776;</div>
+
+        <div class="menu" id="menu">
+            <a>
+                <h3>Home</h3>
+            </a>
+            <a href="#section1">
+                <h3>About</h3>
+            </a>
+            <a href="contact.html">
+                <h3>Contact</h3>
+            </a>
+            <a class="cart-icon" onclick="run('cart.html')">
+                <i class="fas fa-shopping-cart"></i>
+            </a>
+            <a href="login.html">
+                <h3><button id="login">Login</button></h3>
+            </a>
+            <h3><button id="logout" onclick="logout()">Logout</button></h3>
+        </div>
+    </navbar>
+
+    <img src="Frontpage_images/frontpage.jpg" class="wid" alt="image" />
+
+    <h1>Our services</h1>
+    <div class="container">
+        <div class="cards">
+            <h3>Product Management</h3>
+            <img src="Frontpage_images/product_management.jpg" alt="image" />
+            <p>Adding, editing, and categorizing clothing items with detailed descriptions, images, prices, and stock
+                levels.</p>
+        </div>
+        <div class="cards">
+            <h3>Shopping Cart</h3>
+            <img src="Frontpage_images/shopping_cart.jpg" alt="image" />
+            <p>Allowing customers to add items to their cart, view their cart, and proceed to checkout.</p>
+        </div>
+        <div class="cards">
+            <h3>Payment Processing</h3>
+            <img src="Frontpage_images/payment_processing.jpg" alt="image" />
+            <p>Integrating secure payment gateways (e.g., PayPal, Stripe) to handle transactions.</p>
+        </div>
+        <div class="cards">
+            <h3>Order Management</h3>
+            <img src="Frontpage_images/order_management.jpg" alt="image" />
+            <p>Tracking orders from placement to delivery, including inventory management and shipment tracking.</p>
+        </div>
+    </div>
+    <br>
+
+    <div class="product">
+        <h1>Product Section</h1>
+        <div class="mainSection">
+            <div class="internalmain">
+                <h3>Men's Section</h3>
+                <a onclick="run('men.html')"><img src="Frontpage_images/men.jpg" height="200px" width="200px"></a>
+            </div>
+            <div class="internalmain">
+                <h3>Women's Section</h3>
+                <a onclick="run('women.html')"><img src="Frontpage_images/women.jpg" height="200px" width="200px"></a>
+            </div>
+            <div class="internalmain">
+                <h3>Child's Section</h3>
+                <a onclick="run('child.html')"><img src="Frontpage_images/child.jpg" height="200px" width="200px"></a>
+            </div>
+            <div class="internalmain">
+                <h3>Accessories Section</h3>
+                <a onclick="run('accessories.html')">
+                    <img src="Frontpage_images/accessories.jpg" height="200px" width="200px">
+                </a>
+            </div>
+            <div>
+                <h3>Sale Section</h3>
+                <!-- <a href="sale.html"> -->
+                <img src="Frontpage_images/sale.jpg" height="200px" width="200px">
+                <!-- </a> -->
+            </div>
+        </div>
+    </div>
+    <br><br>
+    <div class="us">
+        <img src="Frontpage_images/aboutus.jpg" alt="image">&nbsp;&nbsp;
+        <div>
+            <h2 id="section1">About us</h2>
+            <p>Welcome to FashionCloth, where fashion meets passion. At FashionCloth, we believe that clothing
+                is more than just fabric – it's an expression of individuality, confidence, and style. Founded in 2004,
+                our journey began with a simple yet powerful vision: to create timeless, high-quality pieces that
+                empower you to feel your best every day.</p>
+            <h2>Our Mission</h2>
+            <p>Our mission is to provide you with clothing that not only looks great but also feels great to wear. We
+                are committed to:</p>
+            <ul>
+                <li><span>Quality Craftsmanship: </span>Every piece in our collection is crafted with meticulous
+                    attention to detail, using only the finest materials. We work with skilled artisans and ethical
+                    manufacturers to ensure our products meet the highest standards of quality and durability.</li>
+                <li><span>Sustainable Practices: </span>We are dedicated to making a positive impact on the environment.
+                    From sourcing eco-friendly fabrics to implementing sustainable production methods, we strive to
+                    minimize our carbon footprint and promote a greener future.</li>
+            </ul>
+        </div>
+    </div><br><br>
+
+    <footer class="footer">
+        <br><br>
+        <div class="about">
+            <h2>About Us</h2>
+            <li>Welcome to FashionCloth,</li><br>
+            <li>where fashion meets passion.</li><br>
+            <li>At FashionCloth, we believe that</li><br>
+            <li>clothing is more than just fabric – it's an</li><br>
+            <li>expression of individuality, confidence, and style.</li><br><br><br>
+        </div>
+
+        <div class="links">
+            <h2>Quick Links</h2>
+            <a href="mainpage.html">
+                <li>Home</li><br>
+            </a>
+            <a href="#section1">
+                <li>About</li><br>
+            </a>
+            <a href="contact.html">
+                <li>Contact</li><br>
+            </a>
+        </div>
+
+        <div class="address">
+            <h2>Address</h2>
+            <li>Street: K-707 Shaheed Baghat Singh Marg</li><br>
+            <li>City: New Delhi</li><br>
+            <li>State: Delhi</li><br>
+            <li>Country: India</li><br>
+            <li>Zip/Postcode: 110001</li><br>
+
+        </div>
+
+        <div class="links">
+            <h2>Social Links</h2>
+            <a href="https://www.facebook.com/" target="_blank">
+                <li>Facebook</li><br>
+            </a>
+            <a href="https://www.instagram.com/">
+                <li>Instagram</li><br>
+            </a>
+            <a href="https://x.com/?lang=en">
+                <li>Twitter<br></li>
+            </a>
+        </div>
+        <br><br><br>
+    </footer>
+    <script>
+        function toggleMenu() {
+            document.getElementById("menu").classList.toggle("active");
+        }
+
+        window.onload = () => {
+            const element = document.getElementById('logout');
+            const element1 = document.getElementById('login');
+            if (localStorage.getItem("name")) {
+                element.classList.toggle('add');
+                element1.classList.toggle('new');
+            } else {
+                element.classList.toggle('new');
+                element1.classList.toggle('add');
+            }
+        }
+        function run(data) {
+            if (localStorage.getItem("name")) {
+                window.location.href = data;
+            }
+            else {
+                window.location.href = "login.html";
+            }
+        }
+        function logout() {
+            localStorage.removeItem("name");
+            const element = document.getElementById('logout');
+            const element1 = document.getElementById('login');
+            element.classList.remove('add');
+            element.classList.toggle('new');
+            element1.classList.toggle('add');
+        }
+
+    </script>
+</body>
+
+</html>
